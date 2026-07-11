@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinGuide AI — Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand"><span class="brand-mark">F</span> FinGuide AI</div>
+    <div class="nav-links">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/">Home</a>
+    </div>
+  </nav>
+
+  <div class="chat-shell">
+    <aside class="sidebar">
+      <h4>Quick topics</h4>
+      <button class="suggestion" data-q="How does UPI actually work behind the scenes?">How does UPI work?</button>
+      <button class="suggestion" data-q="Help me build a monthly budget. My income is 45000, fixed expenses 20000, variable expenses 10000.">Build my monthly budget</button>
+      <button class="suggestion" data-q="What is a credit score and how is it calculated in India?">What is a credit score?</button>
+      <button class="suggestion" data-q="What government schemes are available for a student?">Schemes for students</button>
+      <button class="suggestion" data-q="Explain the difference between a mutual fund and a fixed deposit.">Mutual funds vs FDs</button>
+      <button class="suggestion" data-q="I got an SMS saying my KYC will expire, click a link to update. Is this safe?">Is this SMS a scam?</button>
+
+      <h4 style="margin-top: 26px;">Session</h4>
+      <p style="color: var(--muted); font-size: 12.5px; line-height: 1.6;">
+        Your conversation is stored locally to this session so you can pick up where you left off.
+      </p>
+    </aside>
+
+    <main class="chat-main">
+      <div class="chat-log" id="chatLog">
+        <div class="msg msg-assistant">
+          <span class="msg-intent">FinGuide</span><br>
+          Hi! I'm FinGuide AI. Ask me about budgeting, loans, UPI, credit scores, government schemes,
+          or paste a suspicious message and I'll check it for scam signals.
+        </div>
+      </div>
+
+      <div class="chat-input-bar">
+        <button class="icon-btn" id="micBtn" title="Voice input">🎙</button>
+        <input type="text" id="chatInput" placeholder="Ask about budgeting, loans, UPI, scams, schemes..." autocomplete="off">
+        <button class="icon-btn" id="sendBtn" title="Send">➤</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

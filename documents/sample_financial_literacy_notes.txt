@@ -1,0 +1,36 @@
+UPI (Unified Payments Interface) — Overview
+
+UPI is a real-time payment system developed by the National Payments Corporation
+of India (NPCI) that enables instant transfer of funds between two bank accounts
+through a mobile application. A user links their bank account to a UPI app and
+creates a Virtual Payment Address (VPA), such as name@bank, which acts as an
+identifier instead of sharing sensitive account or IFSC details.
+
+Every UPI transaction requires the user to authenticate with a UPI PIN, a
+numeric code set by the user and known only to them. No legitimate bank or
+UPI app will ever ask a customer to share their UPI PIN or One-Time Password
+(OTP) over a phone call, SMS, or email — doing so is the single most common
+technique used in UPI-related fraud.
+
+Common safe practices:
+- Never share your UPI PIN, OTP, or CVV with anyone, including people
+  claiming to be bank representatives.
+- Only scan QR codes to make payments — scanning a QR code to "receive"
+  money is not how UPI works, and such requests are frequently scams.
+- Check the payee name displayed in the app before confirming any transfer.
+- Enable transaction alerts and review your linked accounts periodically
+  through the app's settings.
+
+Credit Score — Overview
+
+A credit score is a three-digit number, typically ranging from 300 to 900,
+that reflects a person's creditworthiness based on their repayment history,
+credit utilization, length of credit history, and types of credit used. In
+India, credit scores are maintained by credit bureaus such as CIBIL,
+Experian, Equifax, and CRIF High Mark. A score above 750 is generally
+considered good and improves the likelihood of loan approval at favorable
+interest rates.
+
+Factors that typically lower a credit score include missed or late loan/EMI
+payments, high credit card utilization relative to the limit, frequent loan
+applications in a short period, and defaults or settlements on past loans.

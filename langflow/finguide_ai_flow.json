@@ -1,0 +1,137 @@
+{
+  "description": "FinGuide AI — Agentic Digital Financial Literacy Assistant. Mirrors the production Flask agent pipeline: Chat Input -> Intent Classifier -> Retriever (FAISS) -> IBM Granite -> Planner -> specialist agents -> Response Agent -> Chat Output. Import into LangFlow and connect each Granite node to your watsonx.ai project credentials.",
+  "name": "FinGuide AI - Agentic Financial Literacy Flow",
+  "data": {
+    "nodes": [
+      {
+        "id": "chat_input-1",
+        "type": "ChatInput",
+        "position": { "x": 0, "y": 300 },
+        "data": {
+          "type": "ChatInput",
+          "node": {
+            "display_name": "Chat Input",
+            "description": "Entry point — receives the user's raw financial-literacy question."
+          }
+        }
+      },
+      {
+        "id": "intent_classifier-1",
+        "type": "WatsonxModel",
+        "position": { "x": 300, "y": 300 },
+        "data": {
+          "type": "WatsonxModel",
+          "node": {
+            "display_name": "Intent Classifier (Granite)",
+            "description": "Classifies the message into one of: budget, loan, scam, government_scheme, financial_health, investment, upi_payments, credit_score, general_knowledge.",
+            "template": {
+              "model_id": "ibm/granite-3-8b-instruct",
+              "project_id": "{WATSONX_PROJECT_ID}",
+              "prompt": "Classify the message into exactly one category: budget, loan, scam, government_scheme, financial_health, investment, upi_payments, credit_score, general_knowledge. Reply with only the category.\n\nMessage: {input}\nCategory:"
+            }
+          }
+        }
+      },
+      {
+        "id": "retriever-1",
+        "type": "FAISSRetriever",
+        "position": { "x": 600, "y": 150 },
+        "data": {
+          "type": "FAISSRetriever",
+          "node": {
+            "display_name": "Knowledge Retriever (FAISS)",
+            "description": "Retrieves top-k chunks from RBI / NPCI / government financial literacy documents, embedded with IBM Slate.",
+            "template": {
+              "index_path": "documents/index/faiss_index.bin",
+              "embedding_model": "ibm/slate-125m-english-rtrvr",
+              "top_k": 4
+            }
+          }
+        }
+      },
+      {
+        "id": "planner_agent-1",
+        "type": "CustomComponent",
+        "position": { "x": 900, "y": 300 },
+        "data": {
+          "type": "CustomComponent",
+          "node": {
+            "display_name": "Planner Agent",
+            "description": "Routes to the correct specialist branch based on classified intent. Mirrors app/agents/planner_agent.py.",
+            "template": { "routing_field": "intent" }
+          }
+        }
+      },
+      {
+        "id": "budget_agent-1",
+        "type": "CustomComponent",
+        "position": { "x": 1200, "y": 0 },
+        "data": { "type": "CustomComponent", "node": { "display_name": "Budget Agent", "description": "50/30/20-derived allocation math + emergency fund target." } }
+      },
+      {
+        "id": "loan_agent-1",
+        "type": "CustomComponent",
+        "position": { "x": 1200, "y": 150 },
+        "data": { "type": "CustomComponent", "node": { "display_name": "Loan Advisor Agent", "description": "Reducing-balance EMI calculation." } }
+      },
+      {
+        "id": "scam_agent-1",
+        "type": "CustomComponent",
+        "position": { "x": 1200, "y": 300 },
+        "data": { "type": "CustomComponent", "node": { "display_name": "Scam Detection Agent", "description": "Rule-based fraud-signal scoring (0-100) with reasons." } }
+      },
+      {
+        "id": "scheme_agent-1",
+        "type": "CustomComponent",
+        "position": { "x": 1200, "y": 450 },
+        "data": { "type": "CustomComponent", "node": { "display_name": "Government Scheme Agent", "description": "Profile-based scheme catalog lookup." } }
+      },
+      {
+        "id": "health_agent-1",
+        "type": "CustomComponent",
+        "position": { "x": 1200, "y": 600 },
+        "data": { "type": "CustomComponent", "node": { "display_name": "Financial Health Agent", "description": "Weighted savings/debt/emergency-fund composite score." } }
+      },
+      {
+        "id": "response_agent-1",
+        "type": "WatsonxModel",
+        "position": { "x": 1550, "y": 300 },
+        "data": {
+          "type": "WatsonxModel",
+          "node": {
+            "display_name": "Response Agent (Granite)",
+            "description": "Synthesizes the specialist agent's structured output + retrieved context into one final natural-language reply.",
+            "template": {
+              "model_id": "ibm/granite-3-8b-instruct",
+              "project_id": "{WATSONX_PROJECT_ID}",
+              "system_prompt": "You are FinGuide AI, a friendly digital financial literacy assistant for users in India. Never ask for OTPs, PINs, passwords, or full account numbers."
+            }
+          }
+        }
+      },
+      {
+        "id": "chat_output-1",
+        "type": "ChatOutput",
+        "position": { "x": 1850, "y": 300 },
+        "data": { "type": "ChatOutput", "node": { "display_name": "Chat Output", "description": "Final reply streamed back to the user." } }
+      }
+    ],
+    "edges": [
+      { "source": "chat_input-1", "target": "intent_classifier-1" },
+      { "source": "chat_input-1", "target": "retriever-1" },
+      { "source": "intent_classifier-1", "target": "planner_agent-1" },
+      { "source": "retriever-1", "target": "planner_agent-1" },
+      { "source": "planner_agent-1", "target": "budget_agent-1", "condition": "intent == 'budget'" },
+      { "source": "planner_agent-1", "target": "loan_agent-1", "condition": "intent == 'loan'" },
+      { "source": "planner_agent-1", "target": "scam_agent-1", "condition": "intent == 'scam'" },
+      { "source": "planner_agent-1", "target": "scheme_agent-1", "condition": "intent == 'government_scheme'" },
+      { "source": "planner_agent-1", "target": "health_agent-1", "condition": "intent == 'financial_health'" },
+      { "source": "budget_agent-1", "target": "response_agent-1" },
+      { "source": "loan_agent-1", "target": "response_agent-1" },
+      { "source": "scam_agent-1", "target": "response_agent-1" },
+      { "source": "scheme_agent-1", "target": "response_agent-1" },
+      { "source": "health_agent-1", "target": "response_agent-1" },
+      { "source": "response_agent-1", "target": "chat_output-1" }
+    ]
+  }
+}

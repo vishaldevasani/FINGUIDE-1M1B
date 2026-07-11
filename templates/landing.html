@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinGuide AI — Agentic Digital Financial Literacy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand"><span class="brand-mark">F</span> FinGuide AI</div>
+    <div class="nav-links">
+      <a href="#pipeline">How it works</a>
+      <a href="#features">Features</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/app" class="btn btn-primary">Launch Assistant</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="eyebrow">● IBM watsonx.ai · Granite · Agentic RAG</span>
+    <h1>Financial literacy, explained by an agent team that never talks down to you.</h1>
+    <p class="lead">FinGuide AI routes every question — budgeting, loans, UPI, scams, government schemes —
+       to a specialist agent grounded in RBI and NPCI documentation, so answers are accurate and personal.</p>
+    <div class="hero-ctas">
+      <a href="/app" class="btn btn-primary">Start a conversation →</a>
+      <a href="#pipeline" class="btn btn-ghost">See the agent pipeline</a>
+    </div>
+
+    <div class="pulse-wrap">
+      <svg class="pulse-ring" width="260" height="260" viewBox="0 0 260 260">
+        <circle class="pulse-track" cx="130" cy="130" r="110"></circle>
+        <circle class="pulse-fill" cx="130" cy="130" r="110"></circle>
+      </svg>
+      <div class="pulse-center">
+        <div class="pulse-score">78</div>
+        <div class="pulse-label">Financial Health Score</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Architecture</span>
+        <h2>One planner. Seven specialists. One trustworthy answer.</h2>
+        <p>Every message is classified, grounded in retrieved source documents, then handed to the
+           agent built for that job — not a single monolithic prompt guessing at everything.</p>
+      </div>
+      <div class="pipeline glass" style="padding: 18px 20px;">
+        <div class="pipeline-node" style="background: var(--primary-dim); color: var(--primary);">Planner Agent</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-node" style="background: rgba(255,255,255,.04);">Knowledge (RAG)</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-node" style="background: rgba(255,255,255,.04);">Budget Agent</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-node" style="background: rgba(255,255,255,.04);">Loan Advisor</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-node" style="background: rgba(255,255,255,.04);">Scam Detector</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-node" style="background: rgba(255,255,255,.04);">Scheme Finder</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-node" style="background: var(--primary-dim); color: var(--primary);">Response Agent</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">What it does</span>
+        <h2>Built for the questions people actually ask</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card glass">
+          <div class="icon">₹</div>
+          <h3>Personalised budgeting</h3>
+          <p>Enter your income and expenses — get a real allocation with an emergency-fund target, not a generic rule of thumb.</p>
+        </div>
+        <div class="card glass">
+          <div class="icon">%</div>
+          <h3>Loan & EMI clarity</h3>
+          <p>Understand exactly what you'll pay in interest before you sign, with a plain-language breakdown.</p>
+        </div>
+        <div class="card glass">
+          <div class="icon">⚠</div>
+          <h3>Scam & phishing detection</h3>
+          <p>Paste any SMS, email, or link. Get a risk score, the exact signals that triggered it, and what to do next.</p>
+        </div>
+        <div class="card glass">
+          <div class="icon">🏛</div>
+          <h3>Government scheme finder</h3>
+          <p>Tell us who you are — student, farmer, small business — and get the schemes that actually apply.</p>
+        </div>
+        <div class="card glass">
+          <div class="icon">♥</div>
+          <h3>Financial health score</h3>
+          <p>A transparent 0–100 score built from your savings rate, debt ratio, and emergency fund coverage.</p>
+        </div>
+        <div class="card glass">
+          <div class="icon">📄</div>
+          <h3>Downloadable reports</h3>
+          <p>Export a clean PDF summary of your financial health to track progress over time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="glass" style="padding: 48px; text-align: center;">
+        <h2 style="font-size: 28px; margin-bottom: 14px;">Every answer is grounded, not guessed.</h2>
+        <p style="color: var(--muted); max-width: 520px; margin: 0 auto 28px;">
+          FinGuide AI retrieves from RBI, NPCI, and government financial literacy documents before
+          Granite writes a single word of the response.
+        </p>
+        <a href="/app" class="btn btn-primary">Try it now →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    Built for IBM SkillsBuild + Edunet + AICTE Internship 2026 — Problem Statement: AI Agent for Digital Financial Literacy.
+  </footer>
+
+</body>
+</html>

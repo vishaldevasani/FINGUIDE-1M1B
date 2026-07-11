@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinGuide AI — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand"><span class="brand-mark">F</span> FinGuide AI</div>
+    <div class="nav-links">
+      <a href="/app">Assistant</a>
+      <a href="/">Home</a>
+    </div>
+  </nav>
+
+  <div class="dash-grid">
+    <div>
+      <div class="glass panel" style="margin-bottom: 20px;">
+        <h3>Financial Health Score</h3>
+        <div class="field"><label>Monthly income (₹)</label><input type="number" id="hIncome" value="45000"></div>
+        <div class="field"><label>Monthly expenses (₹)</label><input type="number" id="hExpenses" value="30000"></div>
+        <div class="field"><label>Total outstanding debt (₹)</label><input type="number" id="hDebt" value="50000"></div>
+        <div class="field"><label>Liquid savings (₹)</label><input type="number" id="hSavings" value="60000"></div>
+        <button class="btn btn-primary" id="calcHealthBtn">Calculate score</button>
+        <div id="healthResult" style="margin-top: 18px;"></div>
+      </div>
+
+      <div class="glass panel">
+        <h3>EMI Calculator</h3>
+        <div class="field"><label>Loan amount (₹)</label><input type="number" id="loanPrincipal" value="500000"></div>
+        <div class="field"><label>Annual interest rate (%)</label><input type="number" id="loanRate" value="9.5" step="0.1"></div>
+        <div class="field"><label>Tenure (years)</label><input type="number" id="loanTenure" value="5"></div>
+        <button class="btn btn-primary" id="calcEmiBtn">Calculate EMI</button>
+        <div id="emiResult" style="margin-top: 18px;"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="glass panel" style="margin-bottom: 20px;">
+        <h3>Scam / Fraud Checker</h3>
+        <div class="field">
+          <label>Paste SMS, email, or message text</label>
+          <textarea id="scamText" rows="5" style="width:100%; padding:11px 14px; border-radius:10px; border:1px solid var(--panel-border); background:rgba(255,255,255,0.03); color:var(--text); font-size:14px;" placeholder="Dear customer, your KYC will expire today. Click here to update immediately..."></textarea>
+        </div>
+        <button class="btn btn-primary" id="checkScamBtn">Analyze message</button>
+        <div id="scamResult" style="margin-top: 18px;"></div>
+      </div>
+
+      <div class="glass panel" style="margin-bottom: 20px;">
+        <h3>Government Scheme Finder</h3>
+        <div class="field">
+          <label>I am a...</label>
+          <select id="profileSelect">
+            <option value="student">Student</option>
+            <option value="farmer">Farmer</option>
+            <option value="women">Woman</option>
+            <option value="senior_citizen">Senior Citizen</option>
+            <option value="msme">MSME / Small Business Owner</option>
+            <option value="general">General</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="findSchemesBtn">Find schemes</button>
+        <div id="schemeResult" style="margin-top: 18px;"></div>
+      </div>
+
+      <div class="glass panel" style="margin-bottom: 20px;">
+        <h3>Savings Goal Planner</h3>
+        <div class="field"><label>Goal amount (₹)</label><input type="number" id="goalAmount" value="200000"></div>
+        <div class="field"><label>Months remaining</label><input type="number" id="goalMonths" value="18"></div>
+        <div class="field"><label>Current savings (₹)</label><input type="number" id="goalCurrent" value="20000"></div>
+        <div class="field"><label>Expected annual return (%)</label><input type="number" id="goalReturn" value="7" step="0.1"></div>
+        <button class="btn btn-primary" id="calcGoalBtn">Calculate monthly savings</button>
+        <div id="goalResult" style="margin-top: 18px;"></div>
+      </div>
+
+      <div class="glass panel" style="margin-bottom: 20px;">
+        <h3>Investment Risk Meter</h3>
+        <div class="field">
+          <label>Age bracket</label>
+          <select id="riskAge">
+            <option value="18-25">18-25</option>
+            <option value="26-35">26-35</option>
+            <option value="36-50">36-50</option>
+            <option value="50+">50+</option>
+          </select>
+        </div>
+        <div class="field"><label>Investment horizon (years)</label><input type="number" id="riskHorizon" value="10"></div>
+        <div class="field">
+          <label>If your investment dropped 20% tomorrow, you would...</label>
+          <select id="riskReaction">
+            <option value="sell">Sell to avoid further loss</option>
+            <option value="wait">Wait it out</option>
+            <option value="buy_more">Buy more at the lower price</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="calcRiskBtn">Get my risk profile</button>
+        <div id="riskResult" style="margin-top: 18px;"></div>
+      </div>
+
+      <div class="glass panel" style="margin-bottom: 20px;">
+        <h3>Currency Converter</h3>
+        <div class="field"><label>Amount</label><input type="number" id="fxAmount" value="1000"></div>
+        <div class="field">
+          <label>From</label>
+          <select id="fxFrom"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>AED</option></select>
+        </div>
+        <div class="field">
+          <label>To</label>
+          <select id="fxTo"><option value="USD">USD</option><option value="INR">INR</option><option>EUR</option><option>GBP</option><option>AED</option></select>
+        </div>
+        <button class="btn btn-primary" id="convertFxBtn">Convert</button>
+        <div id="fxResult" style="margin-top: 18px;"></div>
+        <p style="color: var(--muted); font-size: 11.5px; margin-top: 10px;">Uses indicative reference rates — always confirm live rates with your bank before transacting.</p>
+      </div>
+
+      <div class="glass panel" style="margin-bottom: 20px;">
+        <h3>Financial Literacy Quiz</h3>
+        <div class="field">
+          <label>Topic</label>
+          <select id="quizTopic">
+            <option value="upi_and_payments">UPI & Digital Payments</option>
+            <option value="budgeting">Budgeting</option>
+            <option value="credit_and_loans">Credit & Loans</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="loadQuizBtn">Start quiz</button>
+        <div id="quizContainer" style="margin-top: 18px;"></div>
+      </div>
+
+      <div class="glass panel">
+        <h3>Expense Tracker</h3>
+        <div class="field"><label>Category</label><input type="text" id="expCategory" placeholder="e.g. Groceries"></div>
+        <div class="field"><label>Amount (₹)</label><input type="number" id="expAmount"></div>
+        <button class="btn btn-primary" id="addExpenseBtn">Add expense</button>
+        <div id="expenseResult" style="margin-top: 18px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
